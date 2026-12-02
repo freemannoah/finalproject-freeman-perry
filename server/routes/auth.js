@@ -42,8 +42,8 @@ router.post('/login', async (req, res) => {
       'sessionToken', 
       token, {
         httpOnly: true, 
-        secure: env === 'production', 
-        sameSite: env === 'production' ? 'none' : 'Lax', 
+        secure: true, 
+        sameSite: 'none', 
         maxAge: 7 * 24 * 60 * 60 * 1000
       });
     return sendResponse(res, 200, {
